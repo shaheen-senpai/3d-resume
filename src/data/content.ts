@@ -56,7 +56,7 @@ export const timeline: TimelineEntry[] = [
   },
   {
     year: '2024',
-    title: 'Engineering training + Keycode24',
+    title: 'Keycode24',
     org: 'KeyValue',
     body: 'Joined KeyValue and went through full-stack training — frontend and backend, TypeScript and Node — then put it to use at the Keycode24 hackathon with team neural_nomads.',
     tags: ['TypeScript', 'Node.js', 'Full-stack'],
