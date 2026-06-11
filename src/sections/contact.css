@@ -1,0 +1,107 @@
+.contact {
+  padding-bottom: var(--space-xl);
+}
+
+.contact__inner {
+  display: grid;
+  gap: var(--space-l);
+  padding-block: var(--space-2xl);
+}
+
+.contact__title {
+  font-size: var(--step-4);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-width: 18ch;
+}
+
+.contact__mail {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.3em;
+  color: var(--primary-bright);
+  background-image: linear-gradient(var(--primary-bright), var(--primary-bright));
+  background-size: 100% 1px;
+  background-position: 0 95%;
+  background-repeat: no-repeat;
+  transition: background-size var(--dur) var(--ease-out-expo), color var(--dur-fast);
+}
+
+.contact__mail:hover {
+  color: var(--accent-bright);
+  background-image: linear-gradient(var(--accent-bright), var(--accent-bright));
+  background-size: 100% 2px;
+}
+
+.contact__links {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  margin-top: var(--space-l);
+}
+
+.contact__links li {
+  border-top: 1px solid var(--line);
+}
+
+.contact__links li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.contact__links a {
+  display: grid;
+  grid-template-columns: 8rem 1fr auto;
+  align-items: center;
+  gap: var(--space-m);
+  padding-block: var(--space-m);
+  transition: padding-left var(--dur) var(--ease-out-expo);
+}
+
+.contact__links a:hover {
+  padding-left: var(--space-s);
+}
+
+.contact__link-label {
+  font-size: var(--step--1);
+  color: var(--primary-bright);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.contact__link-handle {
+  font-size: var(--step-1);
+  color: var(--ink);
+}
+
+.contact__link-arrow {
+  font-size: var(--step-1);
+  color: var(--muted);
+  transition: transform var(--dur) var(--ease-out-expo), color var(--dur-fast);
+}
+
+.contact__links a:hover .contact__link-arrow {
+  transform: translate(4px, -4px);
+  color: var(--primary-bright);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-s);
+  padding-top: var(--space-l);
+  border-top: 1px solid var(--line);
+  font-size: var(--step--1);
+  color: var(--faint);
+}
+
+@media (max-width: 620px) {
+  .contact__links a {
+    grid-template-columns: 1fr auto;
+    row-gap: 0.3rem;
+  }
+  .contact__link-label {
+    grid-column: 1 / -1;
+  }
+}

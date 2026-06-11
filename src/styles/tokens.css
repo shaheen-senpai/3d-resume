@@ -1,0 +1,69 @@
+:root {
+  /* ---- Color (OKLCH, Committed dark strategy) ---- */
+  --bg: oklch(0.09 0 0);
+  --bg-deep: oklch(0.06 0 0);
+  --surface: oklch(0.13 0.005 250);
+  --surface-2: oklch(0.17 0.008 250);
+  --ink: oklch(0.97 0 0);
+  --muted: oklch(0.68 0.012 250);
+  --faint: oklch(0.62 0.012 250);
+
+  /* primary cobalt — the identity glow */
+  --primary: oklch(0.68 0.17 250);
+  --primary-bright: oklch(0.76 0.16 248);
+  --primary-dim: oklch(0.5 0.13 252);
+
+  /* accent magenta — iridescent counterpoint, used sparingly */
+  --accent: oklch(0.66 0.2 350);
+  --accent-bright: oklch(0.74 0.19 348);
+
+  /* hairlines & fills */
+  --line: oklch(1 0 0 / 0.1);
+  --line-strong: oklch(1 0 0 / 0.18);
+  --fill: oklch(1 0 0 / 0.03);
+  --fill-hover: oklch(1 0 0 / 0.06);
+
+  /* ---- Type ---- */
+  --font-display: 'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', 'Menlo', monospace;
+
+  /* fluid type scale, ratio ~1.28, clamp max <= 6rem */
+  --step--1: clamp(0.79rem, 0.74rem + 0.24vw, 0.92rem);
+  --step-0: clamp(1rem, 0.93rem + 0.32vw, 1.18rem);
+  --step-1: clamp(1.28rem, 1.16rem + 0.58vw, 1.66rem);
+  --step-2: clamp(1.64rem, 1.43rem + 1.03vw, 2.34rem);
+  --step-3: clamp(2.1rem, 1.74rem + 1.78vw, 3.29rem);
+  --step-4: clamp(2.69rem, 2.1rem + 2.94vw, 4.63rem);
+  --step-5: clamp(3rem, 1.9rem + 5.5vw, 6rem);
+
+  /* ---- Space (fluid, varied rhythm) ---- */
+  --space-2xs: clamp(0.5rem, 0.47rem + 0.16vw, 0.63rem);
+  --space-xs: clamp(0.75rem, 0.7rem + 0.24vw, 0.94rem);
+  --space-s: clamp(1rem, 0.93rem + 0.32vw, 1.25rem);
+  --space-m: clamp(1.5rem, 1.39rem + 0.49vw, 1.88rem);
+  --space-l: clamp(2rem, 1.85rem + 0.65vw, 2.5rem);
+  --space-xl: clamp(3rem, 2.78rem + 0.97vw, 3.75rem);
+  --space-2xl: clamp(4.5rem, 3.9rem + 2.6vw, 6.5rem);
+  --space-3xl: clamp(6rem, 4.7rem + 5.7vw, 11rem);
+
+  /* ---- Layout ---- */
+  --measure: 64ch;
+  --gutter: clamp(1.25rem, 0.9rem + 1.6vw, 2.5rem);
+  --maxw: 78rem;
+  --radius: 14px;
+  --radius-s: 9px;
+
+  /* ---- Motion ---- */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 0.22s;
+  --dur: 0.45s;
+  --dur-slow: 0.8s;
+
+  /* ---- Z-index scale ---- */
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-nav: 50;
+  --z-overlay: 80;
+  --z-loader: 100;
+}

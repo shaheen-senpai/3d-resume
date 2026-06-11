@@ -1,0 +1,127 @@
+.arc__list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.arc__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xs);
+  padding-block: var(--space-l);
+  border-top: 1px solid var(--line);
+}
+
+.arc__item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.arc__year {
+  font-size: var(--step--1);
+  color: var(--primary-bright);
+  letter-spacing: 0.04em;
+  padding-top: 0.2rem;
+}
+
+.arc__rail {
+  display: none;
+}
+
+.arc__title {
+  font-size: var(--step-2);
+  letter-spacing: -0.02em;
+}
+
+.arc__org {
+  font-size: var(--step--1);
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+.arc__desc {
+  font-size: var(--step-0);
+  color: var(--muted);
+  line-height: 1.55;
+  max-width: 58ch;
+  margin-top: var(--space-s);
+}
+
+.arc__tags {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: var(--space-m);
+}
+
+.arc__tags li {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--ink);
+  padding: 0.32em 0.7em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--fill);
+}
+
+.arc__count {
+  display: none;
+}
+
+@media (min-width: 820px) {
+  .arc__item {
+    grid-template-columns: 7rem 2rem minmax(0, 1fr) 4rem;
+    gap: var(--space-l);
+    align-items: start;
+  }
+
+  .arc__rail {
+    display: block;
+    position: relative;
+    align-self: stretch;
+    width: 2rem;
+  }
+
+  .arc__rail::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0.4rem;
+    bottom: calc(-1 * var(--space-l));
+    width: 1px;
+    transform: translateX(-50%);
+    background: var(--line);
+  }
+
+  .arc__item:last-child .arc__rail::before {
+    display: none;
+  }
+
+  .arc__node {
+    position: absolute;
+    left: 50%;
+    top: 0.4rem;
+    width: 11px;
+    height: 11px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 0 4px oklch(0.68 0.17 250 / 0.12);
+  }
+
+  .arc__item:first-child .arc__node {
+    background: var(--primary-bright);
+  }
+
+  .arc__count {
+    display: block;
+    font-size: var(--step--1);
+    color: var(--faint);
+    text-align: right;
+    padding-top: 0.3rem;
+  }
+}

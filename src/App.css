@@ -1,0 +1,38 @@
+#main {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--space-3xl);
+}
+
+.section--tight {
+  padding-block: var(--space-2xl);
+}
+
+/* a hairline that fades in from the gutter — section divider with intent */
+.section__rule {
+  height: 1px;
+  background: linear-gradient(90deg, var(--line-strong), transparent);
+  margin-bottom: var(--space-xl);
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin-bottom: var(--space-2xl);
+}
+
+.section-head h2 {
+  font-size: var(--step-4);
+  max-width: 16ch;
+}
+
+.section-index {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--faint);
+}

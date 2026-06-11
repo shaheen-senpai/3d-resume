@@ -1,0 +1,103 @@
+.hud {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--space-m);
+  z-index: var(--z-nav);
+  display: grid;
+  gap: 0.35rem;
+  pointer-events: none;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: oklch(0.09 0 0 / 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-align: right;
+  transition: opacity var(--dur) var(--ease-out-quart);
+}
+
+.hud__row {
+  justify-content: flex-end;
+}
+
+/* step out of the way when a project level takes over */
+body:has(.level) .hud {
+  opacity: 0;
+}
+
+.hud__row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--step--1);
+}
+
+.hud__led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary-bright);
+  box-shadow: 0 0 6px var(--primary-bright);
+  animation: hud-blink 2s ease-in-out infinite;
+}
+
+.hud__name {
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.hud__note {
+  color: var(--faint);
+}
+
+.hud__row--meta {
+  color: var(--muted);
+  gap: 0.5rem;
+}
+
+.hud__val {
+  color: var(--primary-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud__sep {
+  color: var(--faint);
+}
+
+.hud__hint {
+  color: var(--faint);
+}
+
+@keyframes hud-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (max-width: 680px) {
+  .hud {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: var(--space-s);
+    text-align: center;
+  }
+  .hud__row {
+    justify-content: center;
+  }
+  .hud__note,
+  .hud__hint,
+  .hud__hint-sep {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud__led {
+    animation: none;
+  }
+}
